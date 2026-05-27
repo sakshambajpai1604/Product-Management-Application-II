@@ -22,16 +22,16 @@ public class ProductController {
         return service.getAllProducts();
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable int id) {
-        return service.getProductById(id)
+    @GetMapping("/search")
+    public ResponseEntity<Product> getProductByName(@RequestParam String name) {
+        return service.getProductByName(name)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/search")
-    public ResponseEntity<Product> getProductByName(@RequestParam String name) {
-        return service.getProductByName(name)
+    @GetMapping("/{id}")
+    public ResponseEntity<Product> getProductById(@PathVariable int id) {
+        return service.getProductById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
