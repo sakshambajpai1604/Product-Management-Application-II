@@ -1,45 +1,51 @@
 package com.saksham.ProductSpring;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProductService {
 
-    @Autowired
-    ProductDB db;
-    List<Product> products = new ArrayList<>();
+    private final ProductDB db;
 
-    public void addProduct(Product p){
-//        products.add(p);
-
-        db.save(p);
-
+    public ProductService(ProductDB db) {
+        this.db = db;
     }
-    //
-    public List<Product> getAllProducts(){
 
+    public List<Product> getAllProducts() {
         return db.findAll();
     }
-    //
-    public Product getProduct(String name){
-        return db.findByName(name);
-    }
-    public List<Product> getProductWithText(String text) {
-        String str = text.toLowerCase();
-        List<Product> prods = new ArrayList<>();
 
-        for(Product p : products){
-            String name = p.getName().toLowerCase();
-            String type = p.getType().toLowerCase();
-            String place = p.getPlace().toLowerCase();
-            if(name.contains(str) || type.contains(str) || place.contains(str))
-                prods.add(p);
+    public Optional<Product> getProductById(int id) {
+        return db.findById(id);
+    }
+
+    public Optional<Product> getProductByName(String name) {
+        return Optional.ofNullable(db.findByName(name));
+    }
+
+    public Product addProduct(Product product) {
+        return db.save(product);
+    }
+
+    public Optional<Product> updateProduct(int id, Product product) {
+        return db.findById(id).map(existing -> {
+            existing.setName(product.getName());
+            existing.setType(product.getType());
+            existing.setPlace(product.getPlace());
+            existing.setWarranty(product.getWarranty());
+            return db.save(existing);
+        });
+    }
+
+    public boolean deleteProduct(int id) {
+        if (!db.existsById(id)) {
+            return false;
         }
 
-        return prods;
+        db.deleteById(id);
+        return true;
     }
 }
