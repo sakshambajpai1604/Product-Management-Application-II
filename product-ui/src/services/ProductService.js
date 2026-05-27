@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/products';
+const API_BASE_URL = 'http://localhost:8081/api/products';
 
 // Configure CORS headers
 const headers = {
